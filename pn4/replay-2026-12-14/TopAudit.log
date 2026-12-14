@@ -1,0 +1,12 @@
+PN4.FinalAudit.lower_bound (ρ : Mat) (positive : Matrix.PosSemidef ρ) (trace_one : Matrix.trace ρ = 1) :
+  6 + 5 * h₂ ((5 + √5) / 10) ≤ S ρ
+PN4.FinalAudit.equality (ρ : Mat) (positive : Matrix.PosSemidef ρ) (trace_one : Matrix.trace ρ = 1) :
+  S ρ = V5 ↔ ∃ b j k l, j < k ∧ ρ = projector fun x => (col b j x - omega ^ ↑l * col b k x) / ↑√2
+PN4.FinalAudit.count : {ρ | (Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1) ∧ S ρ = V5}.ncard = 300
+PN4.Archive.MergedAll.rank_two_strict (ρ : Mat) (hρ : IsDensity ρ) (hr : 2 ≤ Matrix.rank ρ) : V5 < S ρ
+PN4.reference_attains : IsDensity (projector (candidate none 0 1 0)) ∧ S (projector (candidate none 0 1 0)) = V5
+'PN4.FinalAudit.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN4.FinalAudit.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN4.FinalAudit.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN4.Archive.MergedAll.rank_two_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN4.reference_attains' depends on axioms: [propext, Classical.choice, Quot.sound]

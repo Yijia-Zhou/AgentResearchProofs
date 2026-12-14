@@ -1,0 +1,24 @@
+PN4.Archive.MergedAll.safe : PN4.BoxSafe PN4.Archive.MergedAll.input
+PN4.Archive.MergedAll.original : PN4.GlobalBound ∧ PN4.EqualityClassification ∧ PN4.EqualityCount
+PN4.Archive.MergedAll.global_bound (ρ : PN4.Mat) (hρ : PN4.IsDensity ρ) : PN4.V5 ≤ PN4.S ρ
+PN4.Archive.MergedAll.equality_iff (ρ : PN4.Mat) (hρ : PN4.IsDensity ρ) : PN4.S ρ = PN4.V5 ↔ ρ ∈ PN4.family
+PN4.Archive.MergedAll.equality_count : {ρ | PN4.IsDensity ρ ∧ PN4.S ρ = PN4.V5}.ncard = 300
+PN4.Archive.MergedAll.rank_two_strict (ρ : PN4.Mat) (hρ : PN4.IsDensity ρ) (hr : 2 ≤ Matrix.rank ρ) : PN4.V5 < PN4.S ρ
+PN4.reference_attains :
+  PN4.IsDensity (PN4.projector (PN4.candidate none 0 1 0)) ∧ PN4.S (PN4.projector (PN4.candidate none 0 1 0)) = PN4.V5
+PN4.FinalAudit.lower_bound (ρ : PN4.Mat) (positive : Matrix.PosSemidef ρ) (trace_one : Matrix.trace ρ = 1) :
+  6 + 5 * PN4.h₂ ((5 + √5) / 10) ≤ PN4.S ρ
+PN4.FinalAudit.equality (ρ : PN4.Mat) (positive : Matrix.PosSemidef ρ) (trace_one : Matrix.trace ρ = 1) :
+  PN4.S ρ = PN4.V5 ↔
+    ∃ b j k l, j < k ∧ ρ = PN4.projector fun x => (PN4.col b j x - PN4.omega ^ ↑l * PN4.col b k x) / ↑√2
+PN4.FinalAudit.count : {ρ | (Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1) ∧ PN4.S ρ = PN4.V5}.ncard = 300
+'PN4.Archive.MergedAll.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN4.Archive.MergedAll.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN4.Archive.MergedAll.global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN4.Archive.MergedAll.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN4.Archive.MergedAll.equality_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN4.Archive.MergedAll.rank_two_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN4.reference_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN4.FinalAudit.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN4.FinalAudit.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PN4.FinalAudit.count' depends on axioms: [propext, Classical.choice, Quot.sound]

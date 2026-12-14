@@ -1,0 +1,11 @@
+name = "PBE"
+version = "0.1.0"
+defaultTargets = ["PBE"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "PBE"

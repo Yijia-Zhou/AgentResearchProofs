@@ -1,0 +1,253 @@
+{
+  "mathematical_replay": "PASS",
+  "run": {
+    "Full": {
+      "start_utc": "2026-12-13T16:03:57.355Z",
+      "end_utc": "2026-12-13T22:18:27.361Z",
+      "exit_code": 0,
+      "seconds": 22470.006
+    },
+    "VerifyRoot": {
+      "start_utc": "2026-12-13T22:18:27.489Z",
+      "end_utc": "2026-12-13T22:18:56.872Z",
+      "exit_code": 0,
+      "seconds": 29.383
+    },
+    "wall_seconds": 22499.517,
+    "peak_job_commit_bytes": 9053700096,
+    "peak_single_process_commit_bytes": 8984563712,
+    "resume": false,
+    "patches": [],
+    "group_size": 32
+  },
+  "coverage": {
+    "original_tree_sha256": "ad1f67b75c400f849b3456cd1bd3c93df6ee944c8201bf6a1e7f5fb021fb7db8",
+    "bytes_confirmed": 13169004,
+    "top_splits": 255,
+    "subtrees": 12149,
+    "join_modules": 441,
+    "modules": 821,
+    "original_depth": 45,
+    "leaves": {
+      "strict": 5387228,
+      "domain": 1131134,
+      "cap": 66268
+    },
+    "root_sha256": "7051735e4e8c064fecd8a31a85feb9cf8ec11c59d3711b4f5ad6e53362d55abe",
+    "total": 6584630,
+    "groups": 380,
+    "source_differences": [],
+    "frozen": 420,
+    "math": 205,
+    "numeric": 12
+  },
+  "banks": {
+    "weights": {
+      "batches": 128,
+      "records": 262144,
+      "last_batch": 2048,
+      "continuous": true
+    },
+    "strict": {
+      "batches": 2631,
+      "records": 5387228,
+      "last_batch": 988,
+      "continuous": true
+    },
+    "domain": {
+      "batches": 553,
+      "records": 1131134,
+      "last_batch": 638,
+      "continuous": true
+    }
+  },
+  "merged_all_olean_sha256": "7f84a6b9a9b116294ace3898e226117ec8dfc583b10c3619c49a31d7cd0d1abe",
+  "axioms": {
+    "PN4.Archive.MergedAll.safe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PN4.Archive.MergedAll.original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PN4.Archive.MergedAll.global_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PN4.Archive.MergedAll.equality_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PN4.Archive.MergedAll.equality_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PN4.Archive.MergedAll.rank_two_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PN4.reference_attains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PN4.FinalAudit.lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PN4.FinalAudit.equality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PN4.FinalAudit.count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "scan": {
+    "files": {
+      "public": 1192,
+      "new_replay": 4945,
+      "additional": 1
+    },
+    "pattern": "\\b(sorry|sorryAx|admit|admitAx|axiom|native_decide|ofReduceBool|ofReduceNat|mkSorry|unsafeCast|implemented_by)\\b|(?<!#print )\\baxioms\\b",
+    "hits": 0,
+    "excluded": "Third-party packages. #print axioms is a reporting command.",
+    "log_files": 5733,
+    "warning_lines": 213,
+    "axiom_report_lines_including_repeats": 55768,
+    "successful_exit_receipts": 2883
+  },
+  "inputs": {
+    "doi": "10.5281/zenodo.25047014",
+    "supplement_commit": "0267a233b8fd05c1843e957c9fdb5d1522fa71c7",
+    "archive_bytes": 91474024,
+    "archive_sha256": "7c456df7d95bd5e758fdcbbc487186da82884ca29b8a03cd8a2630cecc10c4d5",
+    "lean_zip_sha256": "b2bdf136e0e4b2bcc5eb787ccd7d58c662d6d283351ca3b9959d32cf37670ed4",
+    "review_zip_sha256": "e33248ff2f133b1eefe4c3523bde6cd5e487a90741ad9257be2c0273f76e9b96",
+    "inventory": 1276,
+    "structural_exit": 0,
+    "structural_receipt_match": true,
+    "post_run_input_match": true
+  },
+  "environment": {
+    "lean": "Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "lake": "Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)",
+    "git": "git version 2.43.0.windows.1",
+    "powershell": "7.6.11",
+    "pywin32": "302",
+    "arch": "AMD64",
+    "python": "3.9.13",
+    "windows_build": "22631",
+    "clang": "23.1.3",
+    "dependencies": {
+      "aesop": "637fdbb8689a3387a82568b07355231f892144d7",
+      "batteries": "87486d547af639cb39c01f0d2f8025aa47d7dde1",
+      "Cli": "c830de39b67d5d447d854a4e390fff9bb0a9c897",
+      "importGraph": "cf947504529b8e2ee114e852133d13e4ac923e9b",
+      "LeanSearchClient": "146200e1ecbf7397e361475b5c0905adc5fe0670",
+      "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+      "plausible": "0d8633efc105d6b15b59a8103614ae0291ee8827",
+      "proofwidgets": "197b8bdfd8bbfea6dff6ac04170a710b231c3aaa",
+      "Qq": "ad0c9f87cfe7b41b93446472004724a1646a22f4"
+    }
+  },
+  "evidence": {
+    "MergedAll.log": {
+      "raw_sha256": "21b854680bb9dd8209f81f52fcc9227eab0a7566709d25659e25d13254104b9e",
+      "candidate_sha256": "21b854680bb9dd8209f81f52fcc9227eab0a7566709d25659e25d13254104b9e",
+      "modified": false
+    },
+    "MergedAll.json": {
+      "raw_sha256": "30096a62738c53ea277e7962bf77f6ec620a8f64ffb740ad11669c72cc1d1294",
+      "candidate_sha256": "fbee2c76a811dd176a5172b10666630db889fc95e0e7cb6165dcdb40ae7ec398",
+      "modified": true
+    },
+    "MergedAll-checked.json": {
+      "raw_sha256": "e9b9c80d3834e68446e3a5d1da0d7c79896e89590bab814c6790ee8ffa6265f2",
+      "candidate_sha256": "e9b9c80d3834e68446e3a5d1da0d7c79896e89590bab814c6790ee8ffa6265f2",
+      "modified": false
+    },
+    "TopAudit.lean": {
+      "raw_sha256": "00b28d4f9816d109a3db65d3850e1906c036cc6772e6a432d084f8a3ad3ab8c1",
+      "candidate_sha256": "00b28d4f9816d109a3db65d3850e1906c036cc6772e6a432d084f8a3ad3ab8c1",
+      "modified": false
+    },
+    "TopAudit.log": {
+      "raw_sha256": "3e636ddd0e9c9d599545981a22c60d4adbfb938eeefbad85ecdc7e124a1906cc",
+      "candidate_sha256": "3e636ddd0e9c9d599545981a22c60d4adbfb938eeefbad85ecdc7e124a1906cc",
+      "modified": false
+    },
+    "TopAudit.json": {
+      "raw_sha256": "2895ff119ee60ea8bab68e94d8bc5fbe0036315194524b2b9c53a628da84f81c",
+      "candidate_sha256": "e7da33aa4fcb3f6ac7d8c5d564231e1cf1e4909544f71bc478f137a06ab585c2",
+      "modified": true
+    },
+    "RootRecheck.log": {
+      "raw_sha256": "1eb8ec3598472406738e04f1b1a1289547919354163bd2dd1c27e12a6771d59c",
+      "candidate_sha256": "1eb8ec3598472406738e04f1b1a1289547919354163bd2dd1c27e12a6771d59c",
+      "modified": false
+    },
+    "RootRecheck.json": {
+      "raw_sha256": "6173fb3b7586742cf1d2f5f1d85031b95fb6d112cad57176e51c625ba2a7a398",
+      "candidate_sha256": "27f475e223e44e942f8dcfa760335db69ac1c9d6210c6514dfae57d0210a3501",
+      "modified": true
+    },
+    "Declarations.lean": {
+      "raw_sha256": "86d8e363dce5fb3b4caa0a8d9260b345e6afe3500e27139948b48a366109c697",
+      "candidate_sha256": "86d8e363dce5fb3b4caa0a8d9260b345e6afe3500e27139948b48a366109c697",
+      "modified": false
+    },
+    "Declarations.log": {
+      "raw_sha256": "1bcb56199dda6ffd39620db93093ff5d5a4130c7a83ddc43a8b58b76a3730f26",
+      "candidate_sha256": "1bcb56199dda6ffd39620db93093ff5d5a4130c7a83ddc43a8b58b76a3730f26",
+      "modified": false
+    },
+    "Declarations.stderr": {
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modified": false
+    },
+    "Declarations.exit": {
+      "raw_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "candidate_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "modified": false
+    },
+    "full.exit": {
+      "raw_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "candidate_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "modified": false
+    },
+    "verify.exit": {
+      "raw_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "candidate_sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "modified": false
+    },
+    "CrossModelTable.log": {
+      "raw_sha256": "94d94e145ab4a67b6d887eb09497e49b5686d0454b50012d655d49004e495f62",
+      "candidate_sha256": "94d94e145ab4a67b6d887eb09497e49b5686d0454b50012d655d49004e495f62",
+      "modified": false
+    }
+  },
+  "verification": {
+    "math_audit_declarations": 60,
+    "strict_import_groups": 658,
+    "domain_import_groups": 277,
+    "tree_completion_records": 821,
+    "tree_signature_matches": 821,
+    "root_checker_scope": "MergedAll",
+    "additional_audit_exit": 0,
+    "preexisting_pn4_outputs": false,
+    "original_scripts": true
+  }
+}

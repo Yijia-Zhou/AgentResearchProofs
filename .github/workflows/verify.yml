@@ -1,0 +1,65 @@
+name: Verify proof sources
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    name: Snapshot and archived evidence (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python -I scripts/check.py
+
+  pbe:
+    name: PBE Lean build and axiom audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean for Linux x86-64
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o lean.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.37.0-rc1/lean-4.37.0-rc1-linux.tar.zst
+          echo '2e1bbb832870bb81b7131cb70b13aec2cc7ed9f22e2bdbb236b86076ae20382d  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.37.0-rc1-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned dependencies, build PBE and audit both theorems
+        run: |
+          python3 -I scripts/fetch-pbe.py
+          bash scripts/build-pbe.sh
+          git diff --exit-code -- pbe
+
+  archives:
+    name: Compare with Zenodo and Windows evidence
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[check archives]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download pinned public releases and compare file bytes
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/pbe.zip" \
+            'https://zenodo.org/records/25047152/files/agentresearchtrails-pbe-materials-2026-12-09.zip?download=1'
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/pn4.zip" \
+            'https://zenodo.org/records/25047014/files/agentresearchtrails-pn4-materials-2026-12-09.zip?download=1'
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/replay.zip" \
+            'https://raw.githubusercontent.com/Yijia-Zhou/AgentResearchTrails/61c182241fa4248395df55e337455ebd2cad915d/verification/pn4/receipts/windows-replay-2026-12-14/PN4-Windows-replay-2026-12-14.zip'
+          python3 -I scripts/check.py --pbe "$RUNNER_TEMP/pbe.zip" --pn4 "$RUNNER_TEMP/pn4.zip" --replay "$RUNNER_TEMP/replay.zip"

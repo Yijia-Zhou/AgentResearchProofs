@@ -1,0 +1,10 @@
+.lake/
+__pycache__/
+*.olean
+*.ilean
+*.zip
+/pbe/lean-replay-*/
+/pn4/dependency-bootstrap/
+/pn4/pn4_global_review/
+/pn4/replay-output/
+/pn4/pn4-new-run/

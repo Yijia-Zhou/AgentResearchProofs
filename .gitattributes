@@ -1,0 +1,8 @@
+* text=auto eol=lf
+/pbe/** -text !eol
+/pbe/README.md text eol=lf
+/pn4/pn4_lean/** -text !eol
+/pn4/audit/** -text !eol
+/pn4/generated-tree/** -text !eol linguist-generated=true
+/pn4/pn4_lean/PN4/CertificateTopologyData.lean linguist-generated=true
+/pn4/replay-2026-12-14/** -text !eol

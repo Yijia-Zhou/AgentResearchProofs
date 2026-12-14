@@ -1,0 +1,6 @@
+name = "pn4_kernel_bench"
+version = "0.1.0"
+
+[[lean_exe]]
+name = "kernel-frames"
+root = "KernelFrames"

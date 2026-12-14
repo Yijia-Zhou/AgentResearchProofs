@@ -1,0 +1,14 @@
+{
+  "command": [
+    "<LEAN_BIN>/leanchecker.exe",
+    "--verbose",
+    "MergedAll"
+  ],
+  "cwd": "<REPLAY>/receipts",
+  "exit_code": 0,
+  "elapsed_seconds": 23.603,
+  "peak_job_committed_bytes": 6023213056,
+  "peak_process_committed_bytes": 6023213056,
+  "job_cpu_seconds": 16.766,
+  "merged_all_olean_sha256": "7f84a6b9a9b116294ace3898e226117ec8dfc583b10c3619c49a31d7cd0d1abe"
+}

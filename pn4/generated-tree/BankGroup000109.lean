@@ -1,0 +1,625 @@
+import CrossFrames1673216
+import CrossFrames1675264
+import CrossFrames1677312
+import CrossFrames1679360
+import CrossFrames1681408
+import DomainBlock00123
+import DomainBlock00124
+import PN4.KeyScan
+import PN4.KeyStrict
+import PN4.KeyRaw
+import PN4.BankGlueCaps
+import PN4.BankGlueDomain
+import PN4.BankShapePacked
+import PN4.Checker
+import PN4.CrossLeafBankShape
+import PN4.CrossLeafModelBankSound
+import PN4.LocalCapData023
+namespace PN4.BankArchive.Chunk3488
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3899805; DFS class starts [1673459, 252605, 23852]; lengths [59, 55, 0]. -/
+def input : Box := [(0,4096),(0,2560),(0,4096),(2560,5120),(-16384,-12288),(-4096,0),(-4736,0),(-4736,0)]
+private def inputKey : Nat := 28948336345527887610583041659158135064544536210813949658650144222768279863296
+private noncomputable def shape : Shape := (BankGlue.unpackShape 227 0x70692954137909893891379898413098938913098986294588588295418884188860294513098938913690989389513298938913098982945188188588029451302968829893098913029688298930989513062987882989309891306298788298930989294513898130889851389813898)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1673216.mids PN4.CrossLeaf.Archive.CrossStrict1673216.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1673216.numeric) 243 13) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1673472.mids PN4.CrossLeaf.Archive.CrossStrict1673472.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1673472.numeric) 0 46))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00123.records PN4.Certificate.Domain.DomainBlock00123.all_ok 701 55)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3488
+namespace PN4.BankArchive.Chunk3489
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3900032; DFS class starts [1673518, 252660, 23852]; lengths [72, 62, 0]. -/
+def input : Box := [(0,4096),(2560,5120),(0,4096),(0,5120),(-16384,-12288),(-4096,0),(-4736,0),(-4736,0)]
+private def inputKey : Nat := 28948336345527887610583041659158135064544536007989853622134160570231262560256
+private noncomputable def shape : Shape := (BankGlue.unpackShape 267 0x372690954317989831898431792989189317989809645885884518918958862095431298912989312989189431298918931298980954388388418982094531270980980989178298931270980980989129895312786887889178893127098680980989129890954312889831898431288983189870962948829488629094588809294588588)
+private noncomputable def strictPart : Key.Checked := (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1673472.mids PN4.CrossLeaf.Archive.CrossStrict1673472.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1673472.numeric) 46 72)
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00123.records PN4.Certificate.Domain.DomainBlock00123.all_ok 756 62)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3489
+namespace PN4.BankArchive.Chunk3490
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3900299; DFS class starts [1673590, 252722, 23852]; lengths [632, 186, 0]. -/
+def input : Box := [(0,4096),(0,5120),(0,4096),(0,5120),(-12288,-8192),(-8192,0),(-4736,0),(-4736,0)]
+private def inputKey : Nat := 28948336345527887610583035672938773803295939386248455464266071777787540160512
+private noncomputable def shape : Shape := (BankGlue.unpackShape 1635 0x531769024579316988188179309809837948879857931881883188188547916983887918847910983881882457931888793188853798838854793887984798862045369179879816979869831697986979816979869853169881883188188453697987883129881885379883880456932882881692883885693881885438838843888042531768088628808876886848817688680887688688317468886488408887468886848817468886848876886885637818818813788788378878816328883788088368788687885231768868878688178688788637881887188388231478884881488816883882453716888618818871881883710888168868817887885371886887868837881885436878868088378868843278881883887629095489909254793887984379888547988488620954318918938843189885094388809488509243178891788931891894378818937888209431788918931898094318983881706952941793897987918842917988291886295489952947988294886029546938969841389882954884880529431688688963893188942913688936889291882954308893894389870965294892985294882986509294880929850929438938909294881370694251793409880983794887981379409887948837948885179098798179098798251388818858826945379188798379188188588694588862405134697988469883469886981346979884698834698885312988188312982981880518818853888045123888388132888388588453881885884025134768088628808878688470886808878834768868288788478688788134706982886288028887868847088680887883472886828878847868885137088688068883786886881340788880468888378688688253172882488878288178088788317288428887828817848878853218881881238883880253148881881438883885138881882537888388588706942951881882958869429588298604295188188295882945888042951308893891308898295188829451888588376920945388388588094588862409531898388095880945888240953178891893178898095388809453883885887690929488629095880929588)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1673472.mids PN4.CrossLeaf.Archive.CrossStrict1673472.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1673472.numeric) 118 138) (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1673728.mids PN4.CrossLeaf.Archive.CrossStrict1673728.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1673728.numeric) 0 256) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1673984.mids PN4.CrossLeaf.Archive.CrossStrict1673984.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1673984.numeric) 0 238)))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00123.records PN4.Certificate.Domain.DomainBlock00123.all_ok 818 186)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3490
+namespace PN4.BankArchive.Chunk3491
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3901934; DFS class starts [1674222, 252908, 23852]; lengths [677, 85, 0]. -/
+def input : Box := [(4096,8192),(0,5120),(0,4096),(0,5120),(-16384,-8192),(-8192,0),(-4736,0),(-4736,0)]
+private def inputKey : Nat := 28948336345527887610583035672938772409499364478084509118283679737265214476288
+private noncomputable def shape : Shape := (BankGlue.unpackShape 1523 0x54371269045379883798853798837988458858860458858848804588588485882690453883885388388458858860485884880458858848812604532988329829853298832988458858804532788088108883271880188808829853728828878832781887881298845388328885388388604588588488045238882388853883884588588260543188838843188838845885880453178888312888188537818818831788884538838853883886045885884858804538885388388458858817029648848588296882906485884588588648848870296488488296882960488488045885884883716290548995882054388843888548848805488488548886290548985882054388848854884880548885488816204538838853888548848805488488548882045378688788378288788537888388543883884388805438838848854884886205438884388854884885048848804888205437888388437888388543888488504388388488048848871602958829802958829860295882980542988298429858816029588295880295488488295886052948829829588052948829829588431270695437929879837988432981883798869458858860542399388329884239938832981884528828858388045320178878818801888298320178878818801888298532178878818812988321078887888129884532888238985388238987064588588458858864884880645885884528828852888648848872069453883885838869458858806488488684882604531888318885388388458858804531288883127888885312888831288884538838853888604588588488045885884881729064884886882906488458858868488729068868829604888048883172690458388588458886904884882604538832988588548848804532788818832188818858845388858860588488054884884887269045888458886409890488488260458858854884880453883885884588588604884880548884881762909802958829862905884882904884887629088294886294882904888)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1673984.mids PN4.CrossLeaf.Archive.CrossStrict1673984.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1673984.numeric) 238 18) (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1674240.mids PN4.CrossLeaf.Archive.CrossStrict1674240.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1674240.numeric) 0 256) (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1674496.mids PN4.CrossLeaf.Archive.CrossStrict1674496.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1674496.numeric) 0 256) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1674752.mids PN4.CrossLeaf.Archive.CrossStrict1674752.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1674752.numeric) 0 147))))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00123.records PN4.Certificate.Domain.DomainBlock00123.all_ok 1004 85)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3491
+namespace PN4.BankArchive.Chunk3492
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3903458; DFS class starts [1674899, 252993, 23852]; lengths [677, 110, 0]. -/
+def input : Box := [(0,4096),(0,5120),(4096,8192),(0,5120),(-16384,-8192),(-8192,0),(-4736,0),(-4736,0)]
+private def inputKey : Nat := 28948336345527887610583035672938772409499364478089460953998684984278865952768
+private noncomputable def shape : Shape := (BankGlue.unpackShape 1573 0x5416372094880982045692886920888569869288458858804588588488709248880245698188569818845885882458858848837024579188791098857968879188458858824588588488024560218988017889788016288278889218885627888718808860189810788809845680880688856878868088245028880288856808808845885880724518810988518818845885882451038883881038883885168088368881068883884501898188568088188724588588488245885088848588376209488098092458858848862094588588094880924538885378883884588588672094880982094880948870924884880924588588485886137209548990948920546988469885488488054888548887092489802548848858825488848837209548980948825094880985094880987209588098250948809850980981730254798798479885488488254884885488802546818868848845885882548884883025467887838868788461881088868854687886884688825468388688488548848802546818868388416888688546886884688825468884885488488732095488809548880954288288488352094388688094880924884885094288288094288288410632795426908881698841098288109887945885882794518818858188794588588372541098098109884109809810988458858824501268388688912882880123688688688912388885106823888288098102683888809845018980189850189801898724510988109885188188458858824510368888388103288888510388881038888451881885188836274588845885887848827458858845088088508887488488627488488788724588588488245885884883620974884880978809724888245885884886092784887880972488824888163790245818858858488258848807924588858488729489248848837024518818858854884882488488024516808868810688838851888546888488254884884880724588588548848824518818858845885887428858824588848836729098209588098709248880925488848867092882098098709488092488488)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1674752.mids PN4.CrossLeaf.Archive.CrossStrict1674752.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1674752.numeric) 147 109) (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1675008.mids PN4.CrossLeaf.Archive.CrossStrict1675008.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1675008.numeric) 0 256) (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1675264.mids PN4.CrossLeaf.Archive.CrossStrict1675264.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1675264.numeric) 0 256) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1675520.mids PN4.CrossLeaf.Archive.CrossStrict1675520.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1675520.numeric) 0 56))))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00123.records PN4.Certificate.Domain.DomainBlock00123.all_ok 1089 110)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3492
+namespace PN4.BankArchive.Chunk3493
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3905031; DFS class starts [1675576, 253103, 23852]; lengths [307, 4, 0]. -/
+def input : Box := [(4096,8192),(0,5120),(4096,8192),(0,5120),(-16384,-8192),(-8192,0),(-4736,0),(-4736,0)]
+private def inputKey : Nat := 28948336345527887610583035672938772409499364478089460953998684984279134392320
+private noncomputable def shape : Shape := (BankGlue.unpackShape 621 0x453716204888820488488088264880488868488621048884088088108848812045885884880488820458858848848088162708804888788702488828802488828876248880488862488804288288488132706848868806488488688678807888062788872882488827868868832706888608804888768868088762880886288208885371620489848802548884884288588624588588488420885885028882886124088508884088588254808848845885881205488488548884088508885420880880288288428828876102882884288088104288588488405888058886120488848842588852888102548884884858840528885885028880881376209848902882886204888488204888088670288488208848870488802488848837624898428828862488488240880884886748848874884088088)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1675520.mids PN4.CrossLeaf.Archive.CrossStrict1675520.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1675520.numeric) 56 200) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1675776.mids PN4.CrossLeaf.Archive.CrossStrict1675776.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1675776.numeric) 0 107))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00123.records PN4.Certificate.Domain.DomainBlock00123.all_ok 1199 4)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3493
+namespace PN4.BankArchive.Chunk3494
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3905656; DFS class starts [1675883, 253107, 23852]; lengths [622, 261, 0]. -/
+def input : Box := [(0,4096),(0,5120),(0,4096),(0,5120),(-16384,-12288),(-8192,-4096),(-4736,0),(0,4736)]
+private def inputKey : Nat := 37316251726625731420527281320887675225356280287865216203047712309277435641856
+private noncomputable def shape : Shape := (BankGlue.unpackShape 1765 0x3176205436917298978916978969789316978969789169789698416932909870989369729896991369290986970989369729896978854369298691883691881884329069881298298329188129829805469321888188369188691884216930988369886910988312698828812698828845238882388853882388802543176258808805828828860980588288762882588098629828817608805888069829876809868831762088802882886098028887628828868288176088088069887688688431762058488584880584888025488431888388584882584885880692584885848826958488688762580980982509809488098629098209588098176058298298052982948829806929829688760980929809298317624088808804258882882488862909802488488288762488098240988098629824880981760429882980429882980694882987609809868098543127688088068887682882881076888788709883162887288876888176880887688843102768588698687882768888276809809809810726888269882788809288310627898728882788827688098688107688288278887688098254370126888288218880128882881706888088708883710688868810888710888188432107685886987688870688806988017688878878810729829829807298829831270688806988078887268882088810729887887088854302788880288830288807888423018880188803888320188880218888069254371098298971098893710986989710988943710929829098917092989709893710929869298917098978954371098897188937188971889437109828897109889371098897188926954370188897088937088978943701298889718893710888971889654388388438838845388308885388388762095431891893189189431298918931298918909543883884388388209453172888918931270988098912989531788918931728828891788909543189189318918943128891893189862909548843888209453789837189985378983789809543883884388388176029543188931889413298932989132989389295488438980294531708887889130729882989309895317887889137068880889370988929543088930889430188893088906929453789931889538937899296548848845885887629095488488092945885389862909548848809294588588)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1675776.mids PN4.CrossLeaf.Archive.CrossStrict1675776.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1675776.numeric) 107 149) (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1676032.mids PN4.CrossLeaf.Archive.CrossStrict1676032.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1676032.numeric) 0 256) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1676288.mids PN4.CrossLeaf.Archive.CrossStrict1676288.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1676288.numeric) 0 217)))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00123.records PN4.Certificate.Domain.DomainBlock00123.all_ok 1203 261)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3494
+namespace PN4.BankArchive.Chunk3495
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3907426; DFS class starts [1676505, 253368, 23852]; lengths [43, 78, 0]. -/
+def input : Box := [(0,4096),(0,2560),(0,2048),(0,2560),(-16384,-12288),(-4096,0),(-4736,-2368),(0,2368)]
+private def inputKey : Nat := 33132357876256378630532203706945076478907644442397199795853985864399852683264
+private noncomputable def shape : Shape := (BankGlue.unpackShape 241 0x0451369290978969799369799697298298169372909498972909893697290989697290982985136972909896972909893697290989697298813697429098298969742909829893697294889697298298453290169888129088298329106988698129088298531290882981298298312906988296981298298)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1676288.mids PN4.CrossLeaf.Archive.CrossStrict1676288.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1676288.numeric) 217 39) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1676544.mids PN4.CrossLeaf.Archive.CrossStrict1676544.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1676544.numeric) 0 4))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00123.records PN4.Certificate.Domain.DomainBlock00123.all_ok 1464 78)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3495
+namespace PN4.BankArchive.Chunk3496
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3907670; DFS class starts [1676548, 253446, 23852]; lengths [332, 109, 0]. -/
+def input : Box := [(0,2048),(0,2560),(0,2048),(0,2560),(-16384,-14336),(-4096,-2048),(-2368,0),(0,2368)]
+private def inputKey : Nat := 33132357877230532192447107650284361298094490961431948032161175182332072574976
+private noncomputable def shape : Shape := (BankGlue.unpackShape 881 0x31762054693188869388469132909870989372989969132987893789854693883884693029880883690881880546986984692109880886921888548848802543157887688088587881587887883176888788178884317652882048880885028880245888488248885069828826904888069887625809809852882098098258690980981760582982980582982980586929829876098098098317642888405828828808840698288088764288842888426988817640888408880469882987688488541238883881238883884210376888768883788830980981038883098812307888078880388832098828825430188818830188818843021768887688817888218881029880298830127888278882188810298808854884203888820388882690547318889738894731092982981098897310982981098895478978947301888188973088890695478978947123888388971288896584885488488762094581388958189094882095438838843109898310989809458858826909548843888096488488170629458318895818829543893894310298889310888929648854884880692954884389829648858876290980929862909809298)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1676544.mids PN4.CrossLeaf.Archive.CrossStrict1676544.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1676544.numeric) 4 252) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1676800.mids PN4.CrossLeaf.Archive.CrossStrict1676800.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1676800.numeric) 0 80))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00123.records PN4.Certificate.Domain.DomainBlock00123.all_ok 1542 109)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3496
+namespace PN4.BankArchive.Chunk3497
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3908555; DFS class starts [1676880, 253555, 23852]; lengths [503, 258, 82]. -/
+def input : Box := [(0,2048),(0,1280),(0,1024),(0,1280),(-16384,-14336),(-2048,0),(-2368,0),(0,1184)]
+private def inputKey : Nat := 31040410952532925146416645831790932802907148788172829644791851599444469366784
+private noncomputable def shape : Shape := (BankGlue.unpackShape 1685 0x604569132909789799379972982986913729096949897092989372909897298298516934290987298974098893697429889697881693742909829897409889369742988969748884536902918829810692988698369012982982981690298869088536901298881069888369012982982981690298880453176205469a693884aa546988469a690a80546988469a692a8584880254aaa542a18821888a2540a38803888a54884a2a82690547a9738894aa54789847a970a8906954789847a972a8965848858488726095488418980954189841a913a8909658858488269095488418980968588170629548843893892954389843a931a8929658858488069295488438982968588762909809298290981372a064a5aaa642a0588852882a84aa2690a4a5aa0694a5aa642588858842a0588852882a870629431a58893158a89293a9296340888934a05888906929431a588935188a9296488430889389372609143a588358a89091a9096142888914a25888926909413a588915388a9096488412889189762909829093896290982909853174620586918858805888025388a5821a88258038885886208808802588828842690587388958806958868862980288288764209809828842095880982098842690980986298288174602982980295882986088029884069298298069829876429884098846829868813746205aa56938869a056918869a5882a0a52882a8620588588058882054a8a584880584888426905aa5738897a90695728897a96858862909820588588058887640293188929802988402935188a929389029829846092980293588929860980298837642091388909820988420915388a90918920980986429098298420915889098209887642988429098298642988429884530217658488548840a808869584887658858488695881768588688768882176888768881881029768882980298298302176405288a8580288840a58a05aa58869405789a8058887641881884130a888130888869418881760880248888680887688688217680488869876886981788810297688688298029788298530127684884698876888276884887882178878818810297882980298830127645888458088846988768882768488698768882176888788188102978829802988)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1676800.mids PN4.CrossLeaf.Archive.CrossStrict1676800.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1676800.numeric) 80 176) (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1677056.mids PN4.CrossLeaf.Archive.CrossStrict1677056.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1677056.numeric) 0 256) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1677312.mids PN4.CrossLeaf.Archive.CrossStrict1677312.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1677312.numeric) 0 71)))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00123.records PN4.Certificate.Domain.DomainBlock00123.all_ok 1651 258)
+private noncomputable def capPart : Key.Checked := (Key.cap PN4.Local.CapBoxData.block23 PN4.Local.CapBoxData.ok23 300 82)
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3497
+namespace PN4.BankArchive.Chunk3498
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3910240; DFS class starts [1677383, 253813, 23934]; lengths [220, 46, 8]. -/
+def input : Box := [(0,2048),(0,1280),(1024,2048),(0,1280),(-16384,-14336),(-2048,0),(-2368,0),(0,1184)]
+private def inputKey : Nat := 31040410952532925146416645831790932802907148788174067603720602911197949345792
+private noncomputable def shape : Shape := (BankGlue.unpackShape 547 0x06452691093883098869109881692309809809836920988692885126930988698328881692309809809836928884512037658488548842a82886958488765885848869588376858868876888037688698768883883209768880982098098120376425088a8258698842a58a25aa58869425789a82588876438884321a8883218888694388837628820488886828876886880376824888698768869837888320976886880982097880985123076848846988768880768848878803788788388320978809820988123076458884582888469887688807684886987688803768887883883209788098209886452088820688885288201888845203188188808820317888188388018885203188888203188888)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1677312.mids PN4.CrossLeaf.Archive.CrossStrict1677312.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1677312.numeric) 71 185) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1677568.mids PN4.CrossLeaf.Archive.CrossStrict1677568.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1677568.numeric) 0 35))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00123.records PN4.Certificate.Domain.DomainBlock00123.all_ok 1909 46)
+private noncomputable def capPart : Key.Checked := (Key.cap PN4.Local.CapBoxData.block23 PN4.Local.CapBoxData.ok23 382 8)
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3498
+namespace PN4.BankArchive.Chunk3499
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3910787; DFS class starts [1677603, 253859, 23942]; lengths [88, 63, 0]. -/
+def input : Box := [(0,2048),(0,1280),(0,2048),(0,1280),(-16384,-14336),(-2048,0),(-2368,0),(1184,2368)]
+private def inputKey : Nat := 33132389797807386099000786958416411356889607308453796719284936348724365377536
+private noncomputable def shape : Shape := (BankGlue.unpackShape 301 0x2690457310929698290981092982989731290969488290969810929698290989573140929809842988140988488973129094886929098109298684889457301298298298102988897301298298298102988088957301888188973012988810888906945712309809809832098889712309809809832098828895712388838897123098883288896458858845208882078888528827888)
+private noncomputable def strictPart : Key.Checked := (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1677568.mids PN4.CrossLeaf.Archive.CrossStrict1677568.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1677568.numeric) 35 88)
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00123.records PN4.Certificate.Domain.DomainBlock00123.all_ok 1955 63)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3499
+namespace PN4.BankArchive.Chunk3500
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3911088; DFS class starts [1677691, 253922, 23942]; lengths [41, 35, 0]. -/
+def input : Box := [(0,2048),(0,1280),(0,2048),(1280,2560),(-16384,-14336),(-2048,0),(-2368,0),(0,2368)]
+private def inputKey : Nat := 33132357877230532192643270072670548325653535963465773028869989877087488458752
+private noncomputable def shape : Shape := (BankGlue.unpackShape 151 0x7062941536989369298935889153893893892941532908893290788893529829895312988913298938929645885884358188958389069294531789893178989531889318892964884588588)
+private noncomputable def strictPart : Key.Checked := (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1677568.mids PN4.CrossLeaf.Archive.CrossStrict1677568.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1677568.numeric) 123 41)
+private noncomputable def domainPart : Key.Checked := (Key.append (Key.domain PN4.Certificate.Domain.DomainBlock00123.records PN4.Certificate.Domain.DomainBlock00123.all_ok 2018 30) (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 0 5))
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3500
+namespace PN4.BankArchive.Chunk3501
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3911239; DFS class starts [1677732, 253957, 23942]; lengths [45, 46, 0]. -/
+def input : Box := [(0,2048),(1280,2560),(0,2048),(0,2560),(-16384,-14336),(-2048,0),(-2368,0),(0,2368)]
+private def inputKey : Nat := 33132357877230532192643270072670548325653535862053725010611998050818979807232
+private noncomputable def shape : Shape := (BankGlue.unpackShape 181 0x3762094153698836929889153883889094189189209435120980989120980989150980989351209889120988915889094158388958189629094882094531789983172989985388318980945885887629098290938962909829098)
+private noncomputable def strictPart : Key.Checked := (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1677568.mids PN4.CrossLeaf.Archive.CrossStrict1677568.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1677568.numeric) 164 45)
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 5 46)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3501
+namespace PN4.BankArchive.Chunk3502
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3911420; DFS class starts [1677777, 254003, 23942]; lengths [289, 84, 0]. -/
+def input : Box := [(0,2048),(0,2560),(0,2048),(0,2560),(-14336,-12288),(-4096,0),(-2368,0),(0,2368)]
+private def inputKey : Nat := 33132357877230532192643267079560867695029237551183025931677953654597118607360
+private noncomputable def shape : Shape := (BankGlue.unpackShape 745 0x5317642058169885880588820880884025318883147888478881478888518812388838825388301888858802588588258886290980425873889588288245888488762409809809842095880982098098629098240988098176042982982980429588298294880694298829688762909809298629840988137642051693883881693478988369885369883691888051698816938885882058858805888420534176808868876888178881476888847888143762882088868288768088688378878834768288688688468885304188828810888301428884288821888104888805123488808832888123408884088803888324888852882088820543888418885880588864290982909842057318818897314298881889573889738890571889718895882058858805888764029588298029829804295138981389829829458886409298098042958829829837624095880980948842095388318980958820980986290982409588098098762909829098629829098)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1677568.mids PN4.CrossLeaf.Archive.CrossStrict1677568.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1677568.numeric) 209 47) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1677824.mids PN4.CrossLeaf.Archive.CrossStrict1677824.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1677824.numeric) 0 242))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 51 84)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3502
+namespace PN4.BankArchive.Chunk3503
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3912165; DFS class starts [1678066, 254087, 23942]; lengths [202, 34, 0]. -/
+def input : Box := [(2048,4096),(0,2560),(0,2048),(0,2560),(-16384,-12288),(-4096,0),(-2368,0),(0,2368)]
+private def inputKey : Nat := 33132357877230532192643267079560866998130950097101052758686757634335955765248
+private noncomputable def shape : Shape := (BankGlue.unpackShape 471 0x453210765848854884023898803888695848876858869807648854884886958876886980176858868876886881788810297688829829078883210764520888203998852882399845023188988023188938828850238988023188988694507898027898858088764884588869488076435888588435818885838869458858876848869801764884288868488768488688178878812907688688829078885321076488458886948876888706848880698810768888078881029788298290883120764588845088038888694588876886980768868878827064884588868806948880768888129076888829088)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1677824.mids PN4.CrossLeaf.Archive.CrossStrict1677824.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1677824.numeric) 242 14) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1678080.mids PN4.CrossLeaf.Archive.CrossStrict1678080.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1678080.numeric) 0 188))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 135 34)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3503
+namespace PN4.BankArchive.Chunk3504
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3912636; DFS class starts [1678268, 254121, 23942]; lengths [295, 67, 0]. -/
+def input : Box := [(0,4096),(0,2560),(2048,4096),(0,2560),(-16384,-12288),(-4096,0),(-4736,0),(0,2368)]
+private def inputKey : Nat := 33132357877230517328466357683900818234981595941349455346166567767009189183488
+private noncomputable def shape : Shape := (BankGlue.unpackShape 723 0x064512693098098098326909882698812693098098096983269098698269885132690988269098832690988288132690986982690988326978882884510327658488548842018988208886958488678975888276488548848869588768869823768588688768883688832096878809820978809810327645208882019988582188845201388988201388918808852018988201388988694527898207898858288674889745888488276418858841583888518818869458858876848869823764884088868488768488688368878832096788788096882097880985130276488458886948868788276888807628824888269882788832768098098098276880980981302764588845288218888694588876886982768868878802764884588869876888276888832097688809827688098098654230888823888423018881880882318888452301788880188803888230178878881078888038885320188882188823017888818803888)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1678080.mids PN4.CrossLeaf.Archive.CrossStrict1678080.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1678080.numeric) 188 68) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1678336.mids PN4.CrossLeaf.Archive.CrossStrict1678336.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1678336.numeric) 0 227))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 169 67)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3504
+namespace PN4.BankArchive.Chunk3505
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3913359; DFS class starts [1678563, 254188, 23942]; lengths [80, 98, 0]. -/
+def input : Box := [(0,4096),(0,2560),(0,4096),(0,2560),(-16384,-12288),(-4096,0),(-4736,0),(2368,4736)]
+private def inputKey : Nat := 37316315567779439233634639937151775342946512981908913577295234642062021246976
+private noncomputable def shape : Shape := (BankGlue.unpackShape 355 0x2690453710929698290969891709298976298298937129096948869290989170929698976298298953710929869298917092989768893712909698692909891709298976829894537290188897102988298937290188891729897298953712982989710888937129829897129889069453710982098891709897288917309288098937209889728895371098288917098978937109820988917098978965423988942398894532888230888853789832888)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1678336.mids PN4.CrossLeaf.Archive.CrossStrict1678336.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1678336.numeric) 227 29) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1678592.mids PN4.CrossLeaf.Archive.CrossStrict1678592.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1678592.numeric) 0 51))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 236 98)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3505
+namespace PN4.BankArchive.Chunk3506
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3913714; DFS class starts [1678643, 254286, 23942]; lengths [61, 56, 0]. -/
+def input : Box := [(0,4096),(2560,5120),(0,4096),(0,2560),(-16384,-12288),(-4096,0),(-4736,0),(0,4736)]
+private def inputKey : Nat := 37316251726625731420919606165660049280461077809150921001220319975648446660608
+private noncomputable def shape : Shape := (BankGlue.unpackShape 233 0x76209543129891893129891894312989189312989809543883884189820945312097880989129893120968809891298953127688698098912989312768869809891298909543128898318984312889831898629095488488209453172989918931729899189537189983178998095438838843888)
+private noncomputable def strictPart : Key.Checked := (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1678592.mids PN4.CrossLeaf.Archive.CrossStrict1678592.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1678592.numeric) 51 61)
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 334 56)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3506
+namespace PN4.BankArchive.Chunk3507
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3913947; DFS class starts [1678704, 254342, 23942]; lengths [68, 61, 0]. -/
+def input : Box := [(0,4096),(0,5120),(0,4096),(2560,5120),(-16384,-12288),(-4096,0),(-4736,0),(0,4736)]
+private def inputKey : Nat := 37316251726625731420919606165660049280474370291932866196466062274728646688768
+private noncomputable def shape : Shape := (BankGlue.unpackShape 257 0x17629054132989389132989389413298938913298985418884188802945130297882989309891302978829893098951307688829893098913076829829829893098929543188931889413088981389829069451370989938913709899389513789981378998654884885488438987629095488829095488488629095882909488)
+private noncomputable def strictPart : Key.Checked := (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1678592.mids PN4.CrossLeaf.Archive.CrossStrict1678592.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1678592.numeric) 112 68)
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 390 61)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3507
+namespace PN4.BankArchive.Chunk3508
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3914204; DFS class starts [1678772, 254403, 23942]; lengths [636, 172, 0]. -/
+def input : Box := [(0,4096),(0,5120),(0,4096),(0,5120),(-12288,-8192),(-8192,0),(-4736,0),(0,4736)]
+private def inputKey : Nat := 37316251726625731420919600179440688019225773467367372002081269253807527706624
+private noncomputable def shape : Shape := (BankGlue.unpackShape 1615 0x5317624053169789698169789698316948869789169789698531881883129881885031698818831888031881883880453691886918831881885369883885438838843888042531762880886808876848868817680886887688831764884088846888768488468881768488468887688853162887886878817688878831628878868788176888788523176886887688817688878836188188687882314788848817888318818824537168868818871881883176882887688817887885317887887883188188543768887883688788432188808838869024531709897897188931748897891789853178981883188854371889789378984317898789388245371889789371889789537898388543883884388876250943189838840931898098509438880948850924317889189318918943189189368882409317889189093880943189838865290948995092438878943888240938809809488176290543188938941389885488488042953718818891378893895293788929188295438938943898629095489902954389843898295488488765092948829098509294389809294886509294892909850929488092983176240513469789846988369488698134697898694883694886985312988188312982981880513888188538838804513288838813698838851888453883885884205314762880886808876888476828868878814768088688788768848813476288208886298288768884768088680887883467887288868864884788853124788878872888170888788312478887882788817298878805136288788768883687886881304768888288768808836878868853218881883218881882053148881881438883885318883880513888188588692405317469889748891789831746988974889174889853718897893718897890531888188538880453178981883178981885388388453888588762409531898388509809809548848824095317889189312889189095388388095438884388869240953883880958809548848817629045188188588458880429513788938913788938929518818829453898588690294518818858829458887629095882909588692909588)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1678592.mids PN4.CrossLeaf.Archive.CrossStrict1678592.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1678592.numeric) 180 76) (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1678848.mids PN4.CrossLeaf.Archive.CrossStrict1678848.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1678848.numeric) 0 256) (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1679104.mids PN4.CrossLeaf.Archive.CrossStrict1679104.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1679104.numeric) 0 256) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1679360.mids PN4.CrossLeaf.Archive.CrossStrict1679360.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1679360.numeric) 0 48))))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 451 172)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3508
+namespace PN4.BankArchive.Chunk3509
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3915819; DFS class starts [1679408, 254575, 23942]; lengths [647, 73, 0]. -/
+def input : Box := [(4096,8192),(0,5120),(0,4096),(0,5120),(-16384,-8192),(-8192,0),(-4736,0),(0,4736)]
+private def inputKey : Nat := 37316251726625731420919600179440686625429198559203425656098877213285202022400
+private noncomputable def shape : Shape := (BankGlue.unpackShape 1439 0x54327160453298832988538832988458858804532788808832078888298537288878832708888298453883885388388605438838843298838854884880543188831888432188883128888453883885388388106954388388437898388694588588069453883885838869458858871064588588452882885388388648845885886054884884858805438838848845885881064588588458858864884880654884885488488658848817290648588458858864884882906488488688729065488845885886488488290658848868837162045388388538885488488054884885488820543788837888432788883885438838843888054388388488548848862054388843888548848850488488048882054378883884318883885438884885043883884880488488126905438884388854884886054899548980548848845885886295048980880254884885488825488488588716290588488029548848829488650298298290880529488298295881629058848802958829488605298298298052982982948843127064523993882399388532988329818845320178878880882982301788788188930888532108808882983210788808882986452882885884523898238985388238980694532988329829853789837898694588588706458858854288842888648848806458858854884886488488276054318883884318883884588588054321888832188884321888832188884538838858869054388388438838845885887605488488488054884884886058848805488848812970648845885886848806488488688297604888048886088048883172604538831888588458858804532188818832188818853888453888588605488848805488488488269045388388588458886905884887260458858845888045388388588548848860588488054888488269045885884588860980588817296048880588488296098048887629488290488862908829088)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1679360.mids PN4.CrossLeaf.Archive.CrossStrict1679360.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1679360.numeric) 48 208) (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1679616.mids PN4.CrossLeaf.Archive.CrossStrict1679616.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1679616.numeric) 0 256) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1679872.mids PN4.CrossLeaf.Archive.CrossStrict1679872.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1679872.numeric) 0 183)))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 623 73)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3509
+namespace PN4.BankArchive.Chunk3510
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3917259; DFS class starts [1680055, 254648, 23942]; lengths [713, 102, 0]. -/
+def input : Box := [(0,4096),(0,5120),(4096,8192),(0,5120),(-16384,-8192),(-8192,0),(-4736,0),(0,4736)]
+private def inputKey : Nat := 37316251726625731420919600179440686625429198559208377491813882460298853498880
+private noncomputable def shape : Shape := (BankGlue.unpackShape 1629 0x543106275469869842698838897548848897254036881893883680886808840123888923888013688893288854088680884068880688825438837898430887893789854838840888627458858854884887488588725408803888408808845885882548848854888627095488488095488488097588588709254388388488548848809254884885488810672543883884188188548848897254318818830189808841038883881038883885408868088401898018982548843883885488488762548848848825488488458858862588588254888588672095488809588092588588709254884884858809254888588316720546988438885488488054884885488809254899548987025436878868788683884368188681883885468388688468868825438838848854838848805243883884388824388848852488488248886725094880985094880985209489094882098098750924388388488092488488509248848809248848861702548848858825488858809258858875209488098209809852098098209809871025436887886878843188868854688688468882548848854884885092488488092488488102548848854884882548885488850942882880928841306275421098881288841098288120988897548848897245012368868838892188801236886883889123888388501326888688932888103268882882883098854018980189840189801898245301998188109838853019981883019981885408884088827645885885408884088865488488548848867488488748848807625418818841881884588588254103288883881038888410328888388103888854188188418818869254188388418818854884887624888245885884882648848868836270954888095880974888097254884884882548885886720948809820980987092488488092488831670245188188588548848825884889702451308883881038883885388188540688884088825488488548880245388388588548848825885886720958809488290987092548885880925885881760245888488248880245138881885885488488254888488629098025488488588258886720980982098098709258848809288)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1679872.mids PN4.CrossLeaf.Archive.CrossStrict1679872.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1679872.numeric) 183 73) (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1680128.mids PN4.CrossLeaf.Archive.CrossStrict1680128.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1680128.numeric) 0 256) (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1680384.mids PN4.CrossLeaf.Archive.CrossStrict1680384.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1680384.numeric) 0 256) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1680640.mids PN4.CrossLeaf.Archive.CrossStrict1680640.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1680640.numeric) 0 128))))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 696 102)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3510
+namespace PN4.BankArchive.Chunk3511
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3918888; DFS class starts [1680768, 254750, 23942]; lengths [329, 4, 0]. -/
+def input : Box := [(4096,8192),(0,5120),(4096,8192),(0,5120),(-16384,-8192),(-8192,0),(-4736,0),(0,4736)]
+private def inputKey : Nat := 37316251726625731420919600179440686625429198559208377491813882460299121938432
+private noncomputable def shape : Shape := (BankGlue.unpackShape 665 0x45312760488488045885884880648848868806788748848876884882760588488054884884880658858868488640887887048880488871620488808802488828862048884880248848848810268868826888206848848868088312706488488688068868806788788788276048880488860880886788708881270684886880688876880882768088688768868853176254088088488408858802548848854888428852888620548984884088588052488488288428858876524808848824884885402882880288288428828865428828820888504288288488028848876120588848852488488288102548884884288588540288802888408808816208848802588488488654288288288504884884883176204888488205888088260980886489088762488488205888488624894882088488176208880248884882608808868876248884288288628824888)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1680640.mids PN4.CrossLeaf.Archive.CrossStrict1680640.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1680640.numeric) 128 128) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1680896.mids PN4.CrossLeaf.Archive.CrossStrict1680896.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1680896.numeric) 0 201))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 798 4)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3511
+namespace PN4.BankArchive.Chunk3512
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3919558; DFS class starts [1681097, 254754, 23942]; lengths [665, 316, 0]. -/
+def input : Box := [(0,4096),(0,5120),(0,4096),(0,5120),(-16384,-12288),(-8192,-4096),(0,4736),(-4736,0)]
+private def inputKey : Nat := 28948336347476194734412843559617342047873057516154005590898058373129654255616
+private noncomputable def shape : Shape := (BankGlue.unpackShape 1961 0x13760254137960989790983796897981379689796893796897984137909298790968937960989790981379096897909837960989798451793098098793881793098098379098798517938879388179309809879388245317908879817988379102988088179088798537918818837910888179884513883881079883885793188817987980929451388810988513888109886025431760588288098605828828805882887609809860928809817605888098605885880887688609809831760880986028828808876098860980981760888608808876886884317605288248848825848858809298605248882431888388418882584388858805288248848825848858876092588809298620958488095880925888176058298298092986052982948829805829829876098098609298098317604288828809298604258882882488804288828876092880986092880928817604888098604298829804888760988609809854130728868827888076896887883726888628887098688137088068880788837868878841302768965888786882768868878807268986258882882786888309278688809788130726898268882788807288688278883709809870980982543106788788678887068886088810678886880788831078688788708868810688878843102768965888768868827689688788072689862588828827868878810768862988298078688788310726898628882788870288806888107868878878088453012882882881088830127888288218881028880885301888180883018881088802543167909896790989160989678893167989679891679896894316790929896790929891609798967809893167909896790989167909896788945136098960989368968913609890968936098960989513689689368981360989609893678896892453160889608891088831602988960298891068980885316896891883160889608891689845318818801388388388531881883018881887064295137989813798982951389389137989896294581885389188429588529188298602945130788893098913076896882989309895130688893788913078889309892945318893188953188931889042951389813098938929513898138938929453893895389389376092453189831798985318983189845189189518918909294588518986092453176886889178893170986288098917889531786889178893170986889178894531788918931098918953178891893109891890924531689983160989918953189831689984538838853189831898709642958852982984298529886094295882953898094295885298298)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1680896.mids PN4.CrossLeaf.Archive.CrossStrict1680896.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1680896.numeric) 201 55) (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1681152.mids PN4.CrossLeaf.Archive.CrossStrict1681152.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1681152.numeric) 0 256) (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1681408.mids PN4.CrossLeaf.Archive.CrossStrict1681408.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1681408.numeric) 0 256) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1681664.mids PN4.CrossLeaf.Archive.CrossStrict1681664.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1681664.numeric) 0 98))))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 802 316)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3512
+namespace PN4.BankArchive.Chunk3513
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3921519; DFS class starts [1681762, 255070, 23942]; lengths [310, 121, 0]. -/
+def input : Box := [(0,4096),(0,5120),(0,4096),(0,5120),(-12288,-8192),(-8192,-4096),(0,4736),(-4736,0)]
+private def inputKey : Nat := 28948336347476194734412843559708687294002813856705682238925218102380744163328
+private noncomputable def shape : Shape := (BankGlue.unpackShape 861 0x317604251379689798379881379488798379879851793887981790987938852137988388791882138881882453791887983791887985379883885479388798479188896042531760888608808876886488817688688786883147688688788748864888174886488878688513786887883788788137808807888378878852317688688786881788788137887887838823148848818817883882453178688788108878831780887808817887885378188788378885430188808837888430188818838804253167989689168983164889689168985163889388163889388523188188188231888188524318818838843883884231881880388823888760952437988798479189798243888488509429189996509243178891893189843189189388092431788918938843189885092431898388438880924318988438881706529413893891798842913898291889652943898429829852943899960542913088938929318894291308893892918854293892938929438980529431889389429138982918852943898429389298760954298298429880954298948965094293892938909294880954298293894298298)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1681664.mids PN4.CrossLeaf.Archive.CrossStrict1681664.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1681664.numeric) 98 158) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1681920.mids PN4.CrossLeaf.Archive.CrossStrict1681920.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1681920.numeric) 0 152))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 1118 121)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3513
+namespace PN4.BankArchive.Chunk3514
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3922384; DFS class starts [1682072, 255191, 23942]; lengths [84, 93, 0]. -/
+def input : Box := [(0,4096),(0,2560),(0,4096),(0,2560),(-16384,-12288),(-4096,0),(0,4736),(-4736,-2368)]
+private def inputKey : Nat := 24764442498080980642351919922630485057498373169638244696237981967904246087680
+private noncomputable def shape : Shape := (BankGlue.unpackShape 353 0x06245179309296890929837909298790968817930929649890962989379092968979096885179309298096893790929879098179309294880964889379609298979609884517930980983790987981790923888379098790985179093887930988179092388879309889264537910298802988179029887983791029829802988179029887908853791029880881790888793102988298108889654107988388179884012888801888540198894019889)
+private noncomputable def strictPart : Key.Checked := (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1681920.mids PN4.CrossLeaf.Archive.CrossStrict1681920.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1681920.numeric) 152 84)
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 1239 93)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3514
+namespace PN4.BankArchive.Chunk3515
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3922742; DFS class starts [1682156, 255284, 23942]; lengths [352, 99, 0]. -/
+def input : Box := [(0,2048),(0,2560),(0,2048),(0,2560),(-16384,-14336),(-4096,-2048),(0,2368),(-2368,0)]
+private def inputKey : Nat := 28948400187655763849389888769649194709352879575576342726086348214258181881856
+private noncomputable def shape : Shape := (BankGlue.unpackShape 901 0x3170625479138887918847913092980983298879134098809836898547918879847913288838879128889265479388798479310888188793088896548848858488602543157887688688587868815878688788317868878817888431756088098602488828809865028880243888488248885088024888288765820988582986528820980985820988176058298298098605829829805829829876098860980983174658088588688645802888088458088876428888645828884588817608886408884887688688541328883881388388412307588688788078688803888320988209881230788807888038883209882882543018881883018881884301276896887882786888217888810298802988301278882788821888102988088540888402388880238888025436188918836898436157987909879298916098968936179879891679898541881884163288893881638893882543883884360188891883608891885488408887609254884189858809298620954388388431098983109898095488488209548843883880958817062954884188896295882986029543893894310298889310888929584880295488438938929588760929809860929809298)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1681920.mids PN4.CrossLeaf.Archive.CrossStrict1681920.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1681920.numeric) 236 20) (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1682176.mids PN4.CrossLeaf.Archive.CrossStrict1682176.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1682176.numeric) 0 256) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1682432.mids PN4.CrossLeaf.Archive.CrossStrict1682432.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1682432.numeric) 0 76)))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 1332 99)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3515
+namespace PN4.BankArchive.Chunk3516
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3923646; DFS class starts [1682508, 255383, 23942]; lengths [84, 66, 0]. -/
+def input : Box := [(0,2048),(0,1280),(0,2048),(0,1280),(-16384,-14336),(-2048,0),(0,2368),(-2368,-1184)]
+private def inputKey : Nat := 26856453262958156803359426951155766214165537402318462278756310011645477797888
+private noncomputable def shape : Shape := (BankGlue.unpackShape 299 0x06245791309296890929832909809879130929649890929689329096890929857913092980929834298298098791340929809809429883429098298468884579123098098098328887912309809809832098828857912388838879123098883288892645793012982982981088879301298298298102988857930188818879301298881088896450278888027988850880884588588)
+private noncomputable def strictPart : Key.Checked := (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1682432.mids PN4.CrossLeaf.Archive.CrossStrict1682432.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1682432.numeric) 76 84)
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 1431 66)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3516
+namespace PN4.BankArchive.Chunk3517
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3923946; DFS class starts [1682592, 255449, 23942]; lengths [488, 253, 81]. -/
+def input : Box := [(0,1024),(0,1280),(0,2048),(0,1280),(-16384,-14336),(-2048,0),(0,2368),(-1184,0)]
+private def inputKey : Nat := 28948432108232617755943568077781244768147995922598191413210109380650407575552
+private noncomputable def shape : Shape := (BankGlue.unpackShape 1643 0x62453170625479a791884aa547988479a791a8926547988479a793a896584885848860254aaa541a38812888a2543a18830888a54884a0a802546a9638894aa54689846a961a89254689846a963a89584887260951891488990965888620951488914a38890958148892095189148890958817062953893488992965888602953488934a188929583488902953893488929588760929809860929809298317062a4a5aa9264a5aa9640a2588850880a840259888058880a26a4a5aa64aa40a288025888872609145aa5388a9909614588891488926091a909143a588358a8909614a2388891428889170629345aa5188a9929634588893488906293a929341a588158a8929634a058889340888970929688609293890929853147062587918858892658896886025388a5821888258038885880258638895882588870628892689860258882880288874620980982986288298642095880982098842098098288170642988929488640295882980298840298298088760984886092984098831740625aa57918879a92657908879a9658880625888926898406a25aa562a896a926a560a896a96058a808860254a8a58825888025888288742609158899096886209882984620915388a9091892091388909862098098209881740629358899296880629892984062935188a9293188929638986029829802988764098840988640929809840988451230765848896548842a82885848876886588807658896583488858878688037689688786883883209786880982098098120376425798a8258889642a0588825aa05888425088a8258887643888963412a88128881488834888376886204888887688688037689624888878688378883209768868809820978809851230746898468887880748846888788037887888320978809820988120374689846258888688746898648883786887880378688788388320978809820988245361790929879290989160929896780989631790929648897929098109297987098098953614790987987942988916794098896788963179409298098794298817940988784889451623098098098936209889689612093880983209882889516230988893628898612309809809832098889)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1682432.mids PN4.CrossLeaf.Archive.CrossStrict1682432.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1682432.numeric) 160 96) (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1682688.mids PN4.CrossLeaf.Archive.CrossStrict1682688.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1682688.numeric) 0 256) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1682944.mids PN4.CrossLeaf.Archive.CrossStrict1682944.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1682944.numeric) 0 136)))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 1497 253)
+private noncomputable def capPart : Key.Checked := (Key.cap PN4.Local.CapBoxData.block23 PN4.Local.CapBoxData.ok23 390 81)
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3517
+namespace PN4.BankArchive.Chunk3518
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3925589; DFS class starts [1683080, 255702, 24023]; lengths [218, 48, 8]. -/
+def input : Box := [(1024,2048),(0,1280),(0,2048),(0,1280),(-16384,-14336),(-2048,0),(0,2368),(-1184,0)]
+private def inputKey : Nat := 28948432108232617755943568077781244768147995922598191413210109380650474685440
+private noncomputable def shape : Shape := (BankGlue.unpackShape 547 0x26453012765848896548840a80885848876886588827658896581488858878688217689688786881881029786882980298298301276405798a8058889640a58a05aa588405689a805888768860248888827614888961430a88308883488814888768868821768960488887868817888102976886882980297882985301274689846888788274884688878821788788188102978829802988301274689846058888688786882746898648887882178688788188102978829802988453601298298298916029889689360129829829891602988960889536012988891608898360129829829891608896896450231881888288021378883881882388850231888880213888884502688880268888508802888)
+private noncomputable def strictPart : Key.Checked := (Key.append (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1682944.mids PN4.CrossLeaf.Archive.CrossStrict1682944.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1682944.numeric) 136 120) (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1683200.mids PN4.CrossLeaf.Archive.CrossStrict1683200.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1683200.numeric) 0 98))
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 1750 48)
+private noncomputable def capPart : Key.Checked := (Key.cap PN4.Local.CapBoxData.block23 PN4.Local.CapBoxData.ok23 471 8)
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3518
+namespace PN4.BankArchive.Chunk3519
+open Certificate BankGlue
+attribute [local irreducible] BoxSafe
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+/- Original byte 3926136; DFS class starts [1683298, 255750, 24031]; lengths [41, 34, 0]. -/
+def input : Box := [(0,2048),(0,1280),(0,2048),(1280,2560),(-16384,-14336),(-2048,0),(0,2368),(-2368,0)]
+private def inputKey : Nat := 28948400187655763849586051192035381736911924577610167722795162909013597765632
+private noncomputable def shape : Shape := (BankGlue.unpackShape 149 0x70629451389813798985188138989296458858848806294153029829893029829893509829895130298893891302988938929435168981689893518818892964538931889583894389389)
+private noncomputable def strictPart : Key.Checked := (Key.strict 256 PN4.CrossLeaf.Archive.CrossStrict1683200.mids PN4.CrossLeaf.Archive.CrossStrict1683200.widths (PN4.CrossLeaf.Full.checkModel_safe PN4.CrossLeaf.Archive.CrossStrict1683200.numeric) 98 41)
+private noncomputable def domainPart : Key.Checked := (Key.domain PN4.Certificate.Domain.DomainBlock00124.records PN4.Certificate.Domain.DomainBlock00124.all_ok 1798 34)
+private noncomputable def capPart : Key.Checked := Key.empty
+theorem safe : BoxSafe input := by
+  have eq : StrictFast.unpackBox inputKey = input := by decide +kernel
+  rw [←eq]
+  exact Key.cover shape inputKey strictPart domainPart capPart
+    (by unfold Key.Good; decide +kernel) (by decide +kernel)
+#print axioms safe
+end PN4.BankArchive.Chunk3519

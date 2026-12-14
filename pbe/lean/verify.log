@@ -1,0 +1,33 @@
+Project [local path]
+[local path]
+> lean --version
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+exit=0
+[local path]
+> lake --version
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+exit=0
+> elan show
+leanprover/lean4:v4.37.0-rc1 (overridden by '\\?\[local path]')
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+exit=0
+> lake build
+✔ [4663/4677] Built PBE.Base (3.9s)
+✔ [4665/4677] Built PBE.Terms (3.9s)
+✔ [4667/4677] Built PBE.Spec (4.5s)
+✔ [4669/4677] Built PBE.PW (4.7s)
+✔ [4671/4677] Built PBE.Gradient (4.0s)
+✔ [4673/4677] Built PBE.Checkers (5.3s)
+✔ [4675/4677] Built PBE (4.1s)
+Build completed successfully (4677 jobs).
+exit=0
+> lake env lean Audit.lean
+PBE.qSpec_eq_checkers (r s : ℝ) (hr : 0 < r) (_hs : 0 ≤ s) :
+  PBE.qSpec r s = PBE.qCppReal r s ∧ PBE.qSpec r s = PBE.qCReal r s
+'PBE.qSpec_eq_checkers' depends on axioms: [propext, Classical.choice, Quot.sound]
+PBE.qSpec_zero (r : ℝ) (hr : 0 < r) :
+  PBE.qSpec r 0 = PBE.C * (2 * PBE.P r + 3 * PBE.P1 r + PBE.P2 r) ∧
+    PBE.qSpec r 0 = PBE.qCppReal r 0 ∧ PBE.qSpec r 0 = PBE.qCReal r 0
+'PBE.qSpec_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+PASS

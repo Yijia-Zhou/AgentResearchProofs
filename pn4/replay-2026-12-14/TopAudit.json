@@ -1,0 +1,19 @@
+{
+  "command": [
+    "<LEAN_BIN>/lean.exe",
+    "-j1",
+    "--root=<REPLAY>/receipts",
+    "-o",
+    "<REPLAY>/receipts/TopAudit.olean",
+    "<REPLAY>/receipts/TopAudit.lean"
+  ],
+  "cwd": "<REPLAY>/receipts",
+  "exit_code": 0,
+  "elapsed_seconds": 4.836,
+  "peak_job_committed_bytes": 6074961920,
+  "peak_process_committed_bytes": 6074961920,
+  "job_cpu_seconds": 4.781,
+  "source_sha256": "00b28d4f9816d109a3db65d3850e1906c036cc6772e6a432d084f8a3ad3ab8c1",
+  "audit_olean_sha256": "1ddffc0c21d86ee29662f3548d09a0f5a2190bd3becd4c5d7febd6ec3a364d0d",
+  "merged_all_olean_sha256": "7f84a6b9a9b116294ace3898e226117ec8dfc583b10c3619c49a31d7cd0d1abe"
+}

@@ -1,0 +1,12 @@
+import PN4.Global
+import BankGroup000286
+import BankGroup000287
+namespace PN4.Archive.Merge10006562
+open Certificate
+attribute [local irreducible] BoxSafe
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+def input : Box := [(0,8192),(0,5120),(0,8192),(0,10240),(0,8192),(-8192,0),(-4736,4736),(-4736,4736)]
+theorem safe : BoxSafe input := (split_safe (b := [(0,8192),(0,5120),(0,8192),(0,10240),(0,8192),(-8192,0),(-4736,4736),(-4736,4736)]) (by decide +kernel) (3:Fin 8) (split_safe (b := [(0,8192),(0,5120),(0,8192),(0,5120),(0,8192),(-8192,0),(-4736,4736),(-4736,4736)]) (by decide +kernel) (6:Fin 8) (split_safe (b := [(0,8192),(0,5120),(0,8192),(0,5120),(0,8192),(-8192,0),(-4736,0),(-4736,4736)]) (by decide +kernel) (7:Fin 8) (split_safe (b := [(0,8192),(0,5120),(0,8192),(0,5120),(0,8192),(-8192,0),(-4736,0),(-4736,0)]) (by decide +kernel) (2:Fin 8) PN4.BankArchive.Chunk9173.safe PN4.BankArchive.Chunk9174.safe) (split_safe (b := [(0,8192),(0,5120),(0,8192),(0,5120),(0,8192),(-8192,0),(-4736,0),(0,4736)]) (by decide +kernel) (5:Fin 8) (split_safe (b := [(0,8192),(0,5120),(0,8192),(0,5120),(0,8192),(-8192,-4096),(-4736,0),(0,4736)]) (by decide +kernel) (2:Fin 8) PN4.BankArchive.Chunk9175.safe PN4.BankArchive.Chunk9176.safe) PN4.BankArchive.Chunk9177.safe)) (split_safe (b := [(0,8192),(0,5120),(0,8192),(0,5120),(0,8192),(-8192,0),(0,4736),(-4736,4736)]) (by decide +kernel) (7:Fin 8) (split_safe (b := [(0,8192),(0,5120),(0,8192),(0,5120),(0,8192),(-8192,0),(0,4736),(-4736,0)]) (by decide +kernel) (5:Fin 8) (split_safe (b := [(0,8192),(0,5120),(0,8192),(0,5120),(0,8192),(-8192,-4096),(0,4736),(-4736,0)]) (by decide +kernel) (2:Fin 8) PN4.BankArchive.Chunk9178.safe PN4.BankArchive.Chunk9179.safe) PN4.BankArchive.Chunk9180.safe) (split_safe (b := [(0,8192),(0,5120),(0,8192),(0,5120),(0,8192),(-8192,0),(0,4736),(0,4736)]) (by decide +kernel) (5:Fin 8) (split_safe (b := [(0,8192),(0,5120),(0,8192),(0,5120),(0,8192),(-8192,-4096),(0,4736),(0,4736)]) (by decide +kernel) (4:Fin 8) PN4.BankArchive.Chunk9181.safe PN4.BankArchive.Chunk9182.safe) PN4.BankArchive.Chunk9183.safe))) (split_safe (b := [(0,8192),(0,5120),(0,8192),(5120,10240),(0,8192),(-8192,0),(-4736,4736),(-4736,4736)]) (by decide +kernel) (6:Fin 8) PN4.BankArchive.Chunk9184.safe (split_safe (b := [(0,8192),(0,5120),(0,8192),(5120,10240),(0,8192),(-8192,0),(0,4736),(-4736,4736)]) (by decide +kernel) (7:Fin 8) PN4.BankArchive.Chunk9185.safe PN4.BankArchive.Chunk9186.safe)))
+#print axioms safe
+end PN4.Archive.Merge10006562

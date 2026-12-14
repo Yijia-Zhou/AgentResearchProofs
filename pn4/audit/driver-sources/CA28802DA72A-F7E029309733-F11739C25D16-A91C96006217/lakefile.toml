@@ -1,0 +1,6 @@
+name = "pn4_domain_kernel"
+version = "0.1.0"
+
+[[lean_exe]]
+name = "domain-kernel"
+root = "DomainKernel"

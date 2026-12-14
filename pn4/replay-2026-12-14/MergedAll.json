@@ -1,0 +1,17 @@
+{
+  "command": [
+    "<LEAN_BIN>/lean.exe",
+    "-j",
+    "1",
+    "--root=<REPLAY>/tree-key-g32",
+    "-o",
+    "<REPLAY>/tree-key-g32/MergedAll.olean",
+    "<REPLAY>/tree-key-g32/MergedAll.lean"
+  ],
+  "cwd": "<REPLAY>/lean-project",
+  "exit_code": 0,
+  "elapsed_seconds": 8.818,
+  "peak_job_committed_bytes": 6148714496,
+  "peak_process_committed_bytes": 6148714496,
+  "job_cpu_seconds": 8.609
+}

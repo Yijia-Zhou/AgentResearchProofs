@@ -1,0 +1,23 @@
+
+Name     Source
+----     ------
+lean.exe [local path]
+lake.exe [local path]
+
+
+lean --version
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+exit=0
+lake --version
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+exit=0
+elan show
+leanprover/lean4:v4.37.0-rc1 (overridden by '\\?\[local path]')
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+exit=0
+lake env lean Smoke.lean
+deriv.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
+  (f : 𝕜 → F) (x : 𝕜) : F
+HasDerivAt.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [AddCommGroup F] [Module 𝕜 F]
+  [TopologicalSpace F] [ContinuousSMul 𝕜 F] (f : 𝕜 → F) (f' : F) (x : 𝕜) : Prop
+exit=0
