@@ -21,6 +21,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python -I scripts/check.py
+      - run: python -I -m unittest discover -s tests
 
   pbe:
     name: PBE Lean build and axiom audit

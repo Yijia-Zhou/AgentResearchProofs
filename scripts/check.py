@@ -12,8 +12,18 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 REPLAY = 'pn4/replay-2026-12-14/'
-PBE = '80723d2fcfc9282bf69bb01ed77584d4e50b788078403ad836b9c211d3827ba9'
-FULL = '7f17f760dc242b96d1a907a95cd325722f5daf918089adcb205cd5b2ffa7754c'
+# Each pair pins the outer materials ZIP and its joined Round 3 ZIP together.
+PBE_ARCHIVES = {
+    'v1.0.0': (
+        '80723d2fcfc9282bf69bb01ed77584d4e50b788078403ad836b9c211d3827ba9',
+        '7f17f760dc242b96d1a907a95cd325722f5daf918089adcb205cd5b2ffa7754c',
+    ),
+    'v1.0.1': (
+        '8f8c0cd1c80350471e1377b1f4e4e41bf55ba1fb75967d8899cfc16046f8879e',
+        '634a7db2f792c9dd0ab3f46e6e18db774a88aa20c1410ad5ac0a60d84754ea84',
+    ),
+}
+DEFAULT_PBE_VERSION = 'v1.0.0'
 PN4 = '7c456df7d95bd5e758fdcbbc487186da82884ca29b8a03cd8a2630cecc10c4d5'
 INNER = 'b2bdf136e0e4b2bcc5eb787ccd7d58c662d6d283351ca3b9959d32cf37670ed4'
 REVIEW = 'e33248ff2f133b1eefe4c3523bde6cd5e487a90741ad9257be2c0273f76e9b96'
@@ -129,11 +139,15 @@ def compare(rows, archive, mapping, prefix, ignore=()):
     print(f'PASS: {len(mapping)} files matched the pinned archive under {prefix}')
 
 
-def check_pbe(rows, path):
-    require(file_hash(path) == PBE, 'PBE outer ZIP')
+def check_pbe(rows, path, version=DEFAULT_PBE_VERSION):
+    outer_sha, joined_sha = PBE_ARCHIVES[version]
+    require(file_hash(path) == outer_sha, f'PBE outer ZIP ({version})')
     with ZipFile(path) as outer, tempfile.TemporaryFile() as joined:
-        parts = sorted(n for n in outer.namelist() if 'PBE_round3_Windows_full_audited.zip.00' in n)
-        require(len(parts) == 5, 'PBE volumes')
+        stem = 'PBE_round3_Windows_full_audited.zip.'
+        parts = sorted(n for n in outer.namelist() if n.rsplit('/', 1)[-1].startswith(stem))
+        require(len(parts) == 5, 'PBE volume count')
+        base = parts[0].rpartition('/')[0]
+        require(parts == [f'{base}/{stem}{i:03d}' for i in range(1, 6)], 'PBE volume names')
         for name in parts:
             with outer.open(name) as part:
                 shutil.copyfileobj(part, joined)
@@ -141,15 +155,16 @@ def check_pbe(rows, path):
         h = hashlib.sha256()
         for chunk in iter(lambda: joined.read(1048576), b''):
             h.update(chunk)
-        require(h.hexdigest() == FULL, 'PBE joined ZIP')
+        require(h.hexdigest() == joined_sha, f'PBE joined ZIP ({version})')
         with ZipFile(joined) as archive:
-            prefix = 'PBE_round3_Lean_Windows_2026-12-01/round3/lean/'
+            prefix = 'PBE_round3_Lean_Windows_2026-12-01/round3/'
             mapping = {}
             for name in archive.namelist():
-                if name.startswith(prefix):
-                    local = name[len(prefix):]
-                    mapping['pbe/lean/' + local] = name
-            mapping['pbe/lean-replay/verify.log'] = prefix[:-5] + 'lean-replay/verify.log'
+                if name.startswith(prefix + 'lean/') or name == prefix + 'lean-replay/verify.log':
+                    local = 'pbe/' + name[len(prefix):]
+                    require(local not in mapping, 'duplicate PBE member ' + local)
+                    mapping[local] = name
+            require(len(mapping) == 20, 'PBE snapshot size')
             compare(rows, archive, mapping, 'pbe/')
 
 
@@ -188,15 +203,19 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for opt in ['pbe', 'pn4', 'replay']:
         parser.add_argument('--' + opt, type=Path, metavar='ZIP')
+    parser.add_argument('--pbe-version', choices=PBE_ARCHIVES,
+                        help=f'expected PBE materials version (default: {DEFAULT_PBE_VERSION})')
     parser.add_argument('--prepare-pn4', action='store_true',
                         help='place the verified review archive in the local checkout')
     parser.add_argument('--pbe-audit', type=Path, metavar='LOG')
     args = parser.parse_args()
     if args.prepare_pn4 and not args.pn4:
         parser.error('--prepare-pn4 requires --pn4 ZIP')
+    if args.pbe_version and not args.pbe:
+        parser.error('--pbe-version requires --pbe ZIP')
     snapshot = check_local()
     if args.pbe:
-        check_pbe(snapshot, args.pbe)
+        check_pbe(snapshot, args.pbe, args.pbe_version or DEFAULT_PBE_VERSION)
     if args.replay:
         check_replay(snapshot, args.replay)
     if args.pn4:
