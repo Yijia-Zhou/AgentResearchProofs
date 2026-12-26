@@ -21,7 +21,7 @@ This checks file hashes, toolchain pins, the generated module inventory and arch
 
 ## Cite and reuse
 
-Cite the archived editions of [PBE](https://doi.org/10.5281/zenodo.25047152) and [PN4](https://doi.org/10.5281/zenodo.25047014). For specific lines, include the Git commit as well. [Licensing and attribution](LICENSE.md) describe the terms for each part.
+Cite the archived `v1.0.1` editions of [PBE](https://doi.org/10.5281/zenodo.25647934) (Concept DOI [25047151](https://doi.org/10.5281/zenodo.25047151); supersedes `v1.0.0` `25047152`) and [PN4](https://doi.org/10.5281/zenodo.25647860) (Concept DOI [25047013](https://doi.org/10.5281/zenodo.25047013); supersedes `v1.0.0` `25047014`). For specific lines, include the Git commit as well. [Licensing and attribution](LICENSE.md) describe the terms for each part.
 
 AI agents played a leading role in the research, formalization and verification. AI also assisted with this repository's documentation and checks. The [PBE](https://agentresearchtrails.org/pbe/) and [PN4](https://agentresearchtrails.org/pn4/) research trails document the available sessions. The [companion repository](https://github.com/Yijia-Zhou/AgentResearchTrails) maintains the reader and the PN4 proof guide.
 

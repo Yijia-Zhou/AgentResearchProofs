@@ -6,7 +6,7 @@ $$
 Q_s(r)=r\,\partial_r^2 F_c(r,s)+2\,\partial_r F_c(r,s).
 $$
 
-For every $r>0$ and $s\geq 0$, [`qSpec_eq_checkers`](lean/PBE.lean#L20-L23) identifies this expression with both real-valued formulas transcribed from the C++ and C verifiers. [`qSpec_zero`](lean/PBE.lean#L29-L35) gives the expansion on the entire zero-gradient axis. Claims about positivity on the bounded rectangle rely on the separate interval certificates in the [PBE deposit](https://doi.org/10.5281/zenodo.25047152). The formalization covers the real identities. Execution and rounding of compiled checkers require separate review.
+For every $r>0$ and $s\geq 0$, [`qSpec_eq_checkers`](lean/PBE.lean#L20-L23) identifies this expression with both real-valued formulas transcribed from the C++ and C verifiers. [`qSpec_zero`](lean/PBE.lean#L29-L35) gives the expansion on the entire zero-gradient axis. Claims about positivity on the bounded rectangle rely on the separate interval certificates in the [PBE deposit](https://doi.org/10.5281/zenodo.25647934). The formalization covers the real identities. Execution and rounding of compiled checkers require separate review.
 
 ## Read the eight library modules
 
