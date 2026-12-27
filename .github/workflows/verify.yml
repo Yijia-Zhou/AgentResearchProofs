@@ -21,6 +21,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python -I scripts/check.py
+      - run: python -I -m unittest discover -s tests
 
   pbe:
     name: PBE Lean build and axiom audit
@@ -57,9 +58,9 @@ jobs:
       - name: Download pinned public releases and compare file bytes
         run: |
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/pbe.zip" \
-            'https://zenodo.org/records/25047152/files/agentresearchtrails-pbe-materials-2026-12-09.zip?download=1'
+            'https://zenodo.org/records/25647934/files/agentresearchtrails-pbe-materials-v1.0.1.zip?download=1'
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/pn4.zip" \
-            'https://zenodo.org/records/25047014/files/agentresearchtrails-pn4-materials-2026-12-09.zip?download=1'
+            'https://zenodo.org/records/25647860/files/agentresearchtrails-pn4-materials-2026-12-09.zip?download=1'
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/replay.zip" \
             'https://raw.githubusercontent.com/Yijia-Zhou/AgentResearchTrails/61c182241fa4248395df55e337455ebd2cad915d/verification/pn4/receipts/windows-replay-2026-12-14/PN4-Windows-replay-2026-12-14.zip'
-          python3 -I scripts/check.py --pbe "$RUNNER_TEMP/pbe.zip" --pn4 "$RUNNER_TEMP/pn4.zip" --replay "$RUNNER_TEMP/replay.zip"
+          python3 -I scripts/check.py --pbe "$RUNNER_TEMP/pbe.zip" --pbe-version v1.0.1 --pn4 "$RUNNER_TEMP/pn4.zip" --replay "$RUNNER_TEMP/replay.zip"

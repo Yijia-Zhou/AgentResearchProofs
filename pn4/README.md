@@ -25,7 +25,7 @@ In `PN4.Archive.MergedAll`, `original` combines the lower bound, equality classi
 
 ## Reproduce the run
 
-1. Download the [Zenodo v1.0.0 materials ZIP](https://zenodo.org/records/25047014/files/agentresearchtrails-pn4-materials-2026-12-09.zip?download=1). From the repository root, give the path of that ZIP to the following command.
+1. Download the [Zenodo v1.0.1 materials ZIP](https://zenodo.org/records/25647860/files/agentresearchtrails-pn4-materials-2026-12-09.zip?download=1) (byte-identical to the historical `v1.0.0` `25047014` materials archive). From the repository root, give the path of that ZIP to the following command.
 
 ```sh
 python -I scripts/check.py --pn4 agentresearchtrails-pn4-materials-2026-12-09.zip --prepare-pn4
